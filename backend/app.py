@@ -1,25 +1,32 @@
-from flask import Flask, jsonify, request
-from flask_sqlalchemy import SQLAlchemy
+from flask import Flask, jsonify
 from flask_cors import CORS
+from flask_jwt_extended import JWTManager
+from models import db
+from routes.auth_routes import auth, bcrypt
 
-# Step 1: Initialize Flask app
 app = Flask(__name__)
-
-# Step 2: Allow frontend (React) to talk to backend
 CORS(app)
 
-# Step 3: Configure SQLite database
+# Configuration
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///learning_platform.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['JWT_SECRET_KEY'] = 'super-secret-key'  # change later for production
 
-# Step 4: Initialize database
-db = SQLAlchemy(app)
+# Initialize extensions
+db.init_app(app)
+bcrypt.init_app(app)
+jwt = JWTManager(app)
 
-# Step 5: Create a simple test route
+# Register Blueprints (route groups)
+app.register_blueprint(auth, url_prefix='/api/auth')
+
 @app.route('/')
 def home():
-    return jsonify({"message": "Backend is running successfully!"})
+    return jsonify({"message": "Backend with authentication ready!"})
 
-# Step 6: Run the Flask app
 if __name__ == '__main__':
-    app.run(debug=True)
+    with app.app_context():
+        db.create_all()
+        print("✅ Database ready with authentication routes!")
+        app.run(debug=True, host='0.0.0.0', port=5001)
+
