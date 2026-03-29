@@ -41,7 +41,9 @@ def signup():
 # LOGIN route
 @auth.route('/login', methods=['POST'])
 def login():
+
     data = request.get_json()
+
     email = data.get('email')
     password = data.get('password')
 
@@ -53,8 +55,13 @@ def login():
     if not bcrypt.check_password_hash(user.password, password):
         return jsonify({"error": "Incorrect password"}), 401
 
-    # Create a JWT token
-    token = create_access_token(identity={'id': user.id, 'role': user.role, 'name': user.name})
+    token = create_access_token(
+        identity=str(user.id),
+        additional_claims={
+            "role": user.role,
+            "name": user.name
+        }
+    )
 
     return jsonify({
         "message": "Login successful!",

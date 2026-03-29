@@ -1,0 +1,87 @@
+@baseUrl = https://online-learning-platform-3aro.onrender.com
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NDgwMjkwMywianRpIjoiZjE5M2Q4NGYtMWEzMS00YTE1LWEwZGItYmRhZTk1ZTVhYzI2IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6eyJpZCI6Miwicm9sZSI6Imluc3RydWN0b3IiLCJuYW1lIjoiQWxpY2UgSW5zdHJ1Y3RvciJ9LCJuYmYiOjE3NzQ4MDI5MDMsImNzcmYiOiIyMWY2OWQ5Ny0zNTliLTQyNmUtOGZhYy03ZDMxMTE3ZmNmMGEiLCJleHAiOjE3NzQ4MDM4MDN9.oi70oB_K-FRbjRIhLJ8BF4wPgwexzvgxs7lvDEy4jdg
+### SIGNUP Instructor
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Alice Instructor",
+  "email": "alice@example.com",
+  "password": "12345",
+  "role": "instructor"
+}
+ 
+### LOGIN Instructor
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "12345"
+}
+
+### CREATE COURSE (copy token below before running)
+POST {{baseUrl}}/api/course/create-course
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Python for Beginners",
+  "description": "Learn the basics of Python programming."
+}
+
+### ADD LECTURE
+POST {{baseUrl}}/api/course/add-lecture/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Intro to Python",
+  "type": "reading",
+  "content": "Python is an interpreted, high-level language."
+}
+
+### ADD QUIZ LECTURE
+POST {{baseUrl}}/api/course/add-lecture/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Python Quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "question_text": "Who created Python?",
+      "options": ["Guido van Rossum", "Elon Musk", "Bill Gates"],
+      "correct_answer": "Guido van Rossum"
+    },
+    {
+      "question_text": "What symbol is used for comments?",
+      "options": ["//", "#", "--"],
+      "correct_answer": "#"
+    }
+  ]
+}
+
+### LIST COURSES
+GET {{baseUrl}}/api/course/courses
+### GET LECTURES OF COURSE
+GET {{baseUrl}}/api/student/course/1/lectures
+### ATTEMPT QUIZ
+POST {{baseUrl}}/api/student/quiz/2/attempt
+Content-Type: application/json
+
+{
+  "answers": ["Guido van Rossum", "#"]
+}
+### COMPLETE LECTURE
+POST {{baseUrl}}/api/student/lecture/1/complete
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "course_id": 1
+}
+### GET PROGRESS
+GET {{baseUrl}}/api/student/progress/1
+Authorization: Bearer {{token}}
